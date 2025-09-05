@@ -1,0 +1,104 @@
+{% extends 'filmes/base.html' %}
+{% block title %}Sisnema - Início{% endblock %}
+{% block content %}
+<style>
+.carousel-topo {
+  height: 400px;
+  min-height: 300px;
+  max-height: 60vh;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 2rem;
+}
+.carousel-topo .carousel-item img {
+  object-fit: cover;
+  width: 100vw;
+  height: 400px;
+  filter: brightness(0.7);
+  transition: filter 0.3s;
+}
+.carousel-topo .carousel-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0; top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  background: rgba(0,0,0,0.0);
+  opacity: 0;
+  transition: opacity 0.4s;
+  padding: 2rem 3rem;
+  pointer-events: none;
+}
+.carousel-topo .carousel-item:hover img {
+  filter: brightness(0.4);
+}
+.carousel-topo .carousel-item:hover .carousel-caption {
+  opacity: 1;
+  background: linear-gradient(0deg, rgba(0,0,0,0.7) 60%, rgba(0,0,0,0.0) 100%);
+  pointer-events: auto;
+}
+.carousel-topo .carousel-caption h1, .carousel-topo .carousel-caption p {
+  color: #fff;
+  text-shadow: 0 2px 8px #000;
+}
+</style>
+<div class="carousel-topo">
+  <div id="carouselFilmes" class="carousel slide h-100" data-bs-ride="carousel">
+    <div class="carousel-inner h-100">
+      {% for filme in filmes_carrossel %}
+      <div class="carousel-item {% if forloop.first %}active{% endif %} h-100 position-relative">
+        {% if filme.url_poster %}
+          <img src="{{ filme.url_poster }}" class="d-block w-100 h-100" alt="{{ filme.titulo }}">
+          <div class="carousel-caption">
+            <h1 class="fw-bold display-4">{{ filme.titulo }}</h1>
+            <p class="lead">{{ filme.descricao }}</p>
+            {% if filme.sala or filme.horario %}
+              <p class="mb-0"><small>Sala: {{ filme.sala }}{% if filme.horario %} | Horário: {{ filme.horario|time:'H:i' }}{% endif %}</small></p>
+            {% endif %}
+          </div>
+        {% else %}
+          <img src="https://image.tmdb.org/t/p/original{{ filme.backdrop_path|default:filme.poster_path }}" class="d-block w-100 h-100" alt="{{ filme.title }}">
+          <div class="carousel-caption">
+            <h1 class="fw-bold display-4">{{ filme.title }}</h1>
+            <p class="lead">{{ filme.overview }}</p>
+          </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselFilmes" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselFilmes" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Próximo</span>
+    </button>
+  </div>
+</div>
+<h2 class="fw-bold mb-4">Filmes em Cartaz</h2>
+<div class="row row-cols-2 row-cols-md-5 g-4">
+    {% for filme in filmes %}
+    <div class="col">
+      <div class="card bg-dark text-white h-100">
+        {% if filme.url_poster %}
+        <img src="{{ filme.url_poster }}" class="card-img-top" alt="{{ filme.titulo }}">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ filme.titulo }}</h5>
+          {% if filme.sala or filme.horario %}
+            <p class="mb-1"><small>Sala: {{ filme.sala }}{% if filme.horario %} | {{ filme.horario|time:'H:i' }}{% endif %}</small></p>
+          {% endif %}
+          <a href="{% url 'editar_filme' filme.pk %}" class="btn btn-outline-light btn-sm mt-2">Editar</a>
+          <a href="{% url 'excluir_filme' filme.pk %}" class="btn btn-outline-danger btn-sm mt-2 ms-2">Excluir</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col">
+      <div class="alert alert-secondary w-100">Nenhum filme cadastrado ainda.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

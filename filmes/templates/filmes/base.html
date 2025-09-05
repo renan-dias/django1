@@ -1,0 +1,31 @@
+{% load bootstrap5 %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sisnema{% endblock %}</title>
+  {% bootstrap_css %}
+    <style>
+        body { background: #101615; color: #fff; }
+        .navbar, .btn-success { background: #1a2a23; }
+        .btn-success { border: none; }
+        .form-control, .form-select { background: #181f1e; color: #fff; border: none; }
+        .form-control:focus { background: #222; color: #fff; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+<nav class="navbar navbar-dark mb-4" style="background: #1a2a23;">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    <a class="navbar-brand fw-bold fs-3" href="/">sisnema</a>
+    <a href="{% url 'novo_filme' %}" class="btn btn-success">+ Novo Filme</a>
+  </div>
+</nav>
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+{% bootstrap_javascript %}
+{% block extra_js %}{% endblock %}
+</body>
+</html>

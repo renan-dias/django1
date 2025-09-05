@@ -1,0 +1,16 @@
+{% extends 'filmes/base.html' %}
+{% block title %}Editar Filme{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <h1 class="fw-bold text-center mb-4">Editar Filme: {{ filme.titulo }}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="text-end">
+        <button type="submit" class="btn btn-success">Salvar Alterações</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
